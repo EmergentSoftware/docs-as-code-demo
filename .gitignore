@@ -1,3 +1,7 @@
 site/
 .venv/
 __pycache__/
+node_modules/
+.docusaurus/
+# Generated from docs/Home.md by scripts/zensical_nav.py
+docs/index.md

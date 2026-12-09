@@ -1,11 +1,12 @@
 name: Docs
 
+# Builds the same docs/ folder with Zensical and with Docusaurus, adds the landing page,
+# and deploys all three to GitHub Pages. Pull requests run the builds as a check only.
+
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "hooks/**", "mkdocs.yml", "requirements.txt", ".github/workflows/docs.yml"]
   pull_request:
-    paths: ["docs/**", "hooks/**", "mkdocs.yml", "requirements.txt", ".github/workflows/docs.yml"]
   workflow_dispatch:
 
 permissions:
@@ -19,20 +20,32 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      NO_MKDOCS_2_WARNING: "1"
     steps:
       - uses: actions/checkout@v4
 
+      # Zensical
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-
       - run: pip install -r requirements.txt
+      - name: Build the Zensical nav from .order files
+        run: python scripts/zensical_nav.py
+      - run: zensical build --strict
 
-      # --strict fails the build on broken links or missing pages, so a pull request can't merge a dead link.
-      - run: mkdocs build --strict
+      # Docusaurus
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: docusaurus/package-lock.json
+      - run: npm ci
+        working-directory: docusaurus
+      - run: npm run build
+        working-directory: docusaurus
+
+      # Landing page at the site root
+      - run: cp landing/index.html site/index.html
 
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
@@ -52,54 +65,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-
-  # Optional: copy docs/ into an Azure DevOps code wiki so people who work in Azure Boards can read it there.
-  # Skipped until the repo variables below are set. Signs in with OIDC, so no PAT or secret is stored.
-  #   AZURE_CLIENT_ID, AZURE_TENANT_ID  app registration with a federated credential for
-  #                                     repo:<org>/<repo>:ref:refs/heads/main
-  #   ADO_WIKI_REPO_URL                 https://dev.azure.com/<org>/<project>/_git/<wiki-repo>
-  #   ADO_WIKI_BRANCH                   branch the code wiki is published from (default: main)
-  # The app's service principal needs Basic access in the Azure DevOps org and Contribute on that repo only.
-  mirror-to-ado-wiki:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.ADO_WIKI_REPO_URL != ''
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    env:
-      ADO_WIKI_REPO_URL: ${{ vars.ADO_WIKI_REPO_URL }}
-      ADO_WIKI_BRANCH: ${{ vars.ADO_WIKI_BRANCH || 'main' }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: azure/login@v2
-        with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          allow-no-subscriptions: true
-
-      - name: Push docs/ to the Azure DevOps wiki repo
-        run: |
-          # 499b84ac-... is the Azure DevOps resource ID.
-          token=$(az account get-access-token --resource 499b84ac-1321-427f-aa17-267ca6975798 --query accessToken -o tsv)
-          echo "::add-mask::$token"
-          auth="AUTHORIZATION: bearer $token"
-
-          git -c http.extraheader="$auth" clone --depth 1 --branch "$ADO_WIKI_BRANCH" "$ADO_WIKI_REPO_URL" ado-wiki
-
-          # Additive sync: adds and updates pages, never deletes. Add --delete to mirror deletions too.
-          rsync -a --exclude '.git' docs/ ado-wiki/
-
-          cd ado-wiki
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Azure DevOps wiki is already up to date."
-            exit 0
-          fi
-          git -c user.name="github-wiki-sync" -c user.email="github-wiki-sync@users.noreply.github.com" \
-            commit -m "Sync from GitHub ${GITHUB_SHA::7}" -m "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA"
-          git -c http.extraheader="$auth" push origin "HEAD:$ADO_WIKI_BRANCH" || {
-            git -c http.extraheader="$auth" pull --rebase origin "$ADO_WIKI_BRANCH"
-            git -c http.extraheader="$auth" push origin "HEAD:$ADO_WIKI_BRANCH"
-          }
