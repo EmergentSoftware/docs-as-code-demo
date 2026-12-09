@@ -1,0 +1,61 @@
+site_name: Contoso Data Platform (docs-as-code demo)
+site_description: Sample wiki published from an Azure DevOps-style docs/ folder with MkDocs and GitHub Pages.
+repo_url: https://github.com/EmergentSoftware/docs-as-code-demo
+repo_name: EmergentSoftware/docs-as-code-demo
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+# MkDocs skips dot-folders by default. Azure DevOps wikis keep images in .assets/, so publish it.
+exclude_docs: |
+  !.assets/
+
+# Builds the navigation from the Azure DevOps .order files. See hooks/ado_wiki.py.
+hooks:
+  - hooks/ado_wiki.py
+
+theme:
+  name: material
+  features:
+    - navigation.top
+    - navigation.footer
+    - navigation.path
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_css:
+  - .assets/extra.css
+
+extra_javascript:
+  - .assets/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js

@@ -1,0 +1,3 @@
+- Alerts go to the on-call channel and open a work item in Azure Boards.
+- Every alert links to a runbook in this wiki.
+- Runbooks are reviewed in pull requests like any other change.
