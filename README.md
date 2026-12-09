@@ -22,7 +22,7 @@ The sample wiki in `docs/` is fictional (Contoso Data Platform) and keeps the Az
 | | Zensical | Docusaurus |
 |---|---|---|
 | `.order` files | Not read natively. `scripts/zensical_nav.py` writes the nav into `zensical.toml` before each build | Read at build time by `docusaurus/sidebars.js`. Nothing generated |
-| Home page | The script copies `Home.md` to a git-ignored `docs/index.md` | `Home.md` gets the `/` slug in `docusaurus.config.mjs` |
+| Home page | The script adds a root page that redirects to `Home/` after the build | `Home.md` gets the `/` slug in `docusaurus.config.mjs` |
 | Titles from file names | Built in | Set in `docusaurus.config.mjs` (`parseFrontMatter`) |
 | Plain Markdown, not MDX | Built in | `markdown.format: 'detect'` |
 | Mermaid and math | Built in (math through MathJax) | `@docusaurus/theme-mermaid`, `remark-math` and `rehype-katex` |
@@ -59,7 +59,7 @@ Zensical:
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python scripts\zensical_nav.py
-.venv\Scripts\zensical serve
+.venv\Scripts\zensical serve   # open /Home/; the root redirect is added only in CI
 ```
 
 Docusaurus:

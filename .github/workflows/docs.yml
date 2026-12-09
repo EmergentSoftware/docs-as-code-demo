@@ -32,6 +32,8 @@ jobs:
       - name: Build the Zensical nav from .order files
         run: python scripts/zensical_nav.py
       - run: zensical build --strict
+      - name: Point the Zensical site root at the wiki's Home page
+        run: python scripts/zensical_nav.py --home-redirect
 
       # Docusaurus
       - uses: actions/setup-node@v4

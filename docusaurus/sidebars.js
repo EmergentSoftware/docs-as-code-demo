@@ -11,7 +11,15 @@ const path = require('path');
 
 const DOCS = path.join(__dirname, '..', 'docs');
 
-const title = (name) => decodeURIComponent(name.replace(/-/g, ' '));
+// A stray % (not an escape) would make decodeURIComponent throw, so fall back to the raw name.
+function title(name) {
+  const spaced = name.replace(/-/g, ' ');
+  try {
+    return decodeURIComponent(spaced);
+  } catch {
+    return spaced;
+  }
+}
 
 function orderedNames(folder) {
   const orderFile = path.join(folder, '.order');
@@ -35,11 +43,13 @@ function build(rel = '') {
     const id = rel ? `${rel}/${name}` : name;
     const hasPage = fs.existsSync(path.join(DOCS, `${id}.md`));
     const isFolder = fs.existsSync(path.join(DOCS, id)) && fs.statSync(path.join(DOCS, id)).isDirectory();
-    if (isFolder) {
-      const category = { type: 'category', label: title(name), items: build(id) };
+    const children = isFolder ? build(id) : [];
+    if (children.length) {
+      const category = { type: 'category', label: title(name), items: children };
       if (hasPage) category.link = { type: 'doc', id };
       items.push(category);
     } else if (hasPage) {
+      // A page with no child pages (its folder, if any, holds only images or other files).
       items.push({ type: 'doc', id, label: title(name) });
     }
   }

@@ -4,6 +4,20 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 const repo = 'https://github.com/EmergentSoftware/emergent-wiki-docs-demo';
+// docs/Home.md, matched by its last two path parts so it doesn't depend on the working directory.
+// (Docusaurus loads this file in a way that doesn't allow import.meta.)
+const isHomePage = (filePath) =>
+  path.basename(filePath) === 'Home.md' && path.basename(path.dirname(path.resolve(filePath))) === 'docs';
+
+// Same rule as sidebars.js: dashes become spaces, %2D is a literal dash; a stray % stays as-is.
+function wikiTitle(name) {
+  const spaced = name.replace(/-/g, ' ');
+  try {
+    return decodeURIComponent(spaced);
+  } catch {
+    return spaced;
+  }
+}
 
 /** @type {import('@docusaurus/types').Config} */
 export default {
@@ -24,8 +38,8 @@ export default {
     parseFrontMatter: async (params) => {
       const result = await params.defaultParseFrontMatter(params);
       const name = path.basename(params.filePath, path.extname(params.filePath));
-      result.frontMatter.title ??= decodeURIComponent(name.replace(/-/g, ' '));
-      if (path.resolve(params.filePath) === path.resolve('../docs/Home.md')) result.frontMatter.slug ??= '/';
+      result.frontMatter.title ??= wikiTitle(name);
+      if (isHomePage(params.filePath)) result.frontMatter.slug ??= '/';
       return result;
     },
   },
@@ -40,8 +54,9 @@ export default {
           path: '../docs',
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
-          // index.md is a copy of Home.md that the Zensical build creates; skip it here.
-          exclude: ['index.md', '**/_*.{js,jsx,ts,tsx,md,mdx}', '**/_*/**'],
+          // Keep wiki file names as doc IDs. By default Docusaurus strips number prefixes
+          // ("2024-Roadmap" becomes "Roadmap"), which wouldn't match the sidebar built from .order.
+          numberPrefixParser: false,
           editUrl: ({ docPath }) => `${repo}/edit/main/docs/${docPath}`,
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
