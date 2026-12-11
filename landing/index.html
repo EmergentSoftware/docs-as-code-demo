@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki docs demo</title>
+<meta name="description" content="One Azure DevOps-style wiki, published with Zensical and with Docusaurus, to compare the two.">
+<style>
+  :root { --navy:#000C1A; --red:#ED352F; --blue:#0072DA; --bg:#F5F7FA; --card:#FFFFFF; --text:#000C1A; --muted:#4A5565; --line:#DDE3EA; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#000C1A; --card:#0B1A2C; --text:#F2F5F8; --muted:#A9B4C2; --line:#1E3048; --blue:#5AA9F0; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", Roboto, system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { background:var(--navy); color:#fff; padding:40px 16px 36px; border-bottom:4px solid var(--red); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 16px; }
+  header p { color:#C9D2DD; margin:8px 0 0; max-width:640px; }
+  h1 { margin:0; font-size:2rem; font-weight:600; }
+  main { padding:32px 0 48px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; text-decoration:none; color:inherit; transition:border-color .15s; }
+  .card:hover, .card:focus-visible { border-color:var(--blue); }
+  .card h2 { margin:0 0 4px; font-size:1.25rem; color:var(--blue); }
+  .card p { margin:0; color:var(--muted); }
+  h3 { margin:36px 0 8px; font-size:1.1rem; }
+  .table { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:.95rem; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:rgba(0,114,218,.08); }
+  tr:last-child td { border-bottom:0; }
+  footer { color:var(--muted); font-size:.9rem; padding-bottom:32px; }
+  a { color:var(--blue); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>One wiki, two site generators</h1>
+  <p>The same Azure DevOps-style <code>docs/</code> folder (fictional Contoso content), published with Zensical and with Docusaurus. Open both and compare.</p>
+</div></header>
+<main><div class="wrap">
+  <div class="cards">
+    <a class="card" href="zensical/"><h2>Zensical →</h2><p>Successor to Material for MkDocs, from the same team. Python.</p></a>
+    <a class="card" href="docusaurus/"><h2>Docusaurus →</h2><p>Meta's React-based docs framework. Node.</p></a>
+  </div>
+
+  <h3>How they compare on this wiki</h3>
+  <div class="table"><table>
+    <thead><tr><th></th><th>Zensical</th><th>Docusaurus</th></tr></thead>
+    <tbody>
+      <tr><td>Maturity</td><td>Pre-1.0 (0.1.x). Replaces Material for MkDocs, which reaches end of life May 5, 2027</td><td>Version 3, mature, large community</td></tr>
+      <tr><td>Azure DevOps <code>.order</code> files</td><td>Not read natively. A small script writes the nav into <code>zensical.toml</code> before each build</td><td>Read at build time by <code>sidebars.js</code>. Nothing generated</td></tr>
+      <tr><td>Wiki pages as-is</td><td>Yes</td><td>Yes, with Markdown (not MDX) parsing and titles taken from file names in config</td></tr>
+      <tr><td>Mermaid and math</td><td>Built in (math through MathJax)</td><td>Theme package and KaTeX plugins</td></tr>
+      <tr><td>Broken links</td><td><code>--strict</code> build</td><td>Build fails on broken links</td></tr>
+      <tr><td>Build</td><td>About a second. One pip package</td><td>About a minute. A Node project with its own dependencies</td></tr>
+      <tr><td>Versioned docs</td><td>Not built in</td><td>Built in</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>How it publishes</h3>
+  <p>Every merge to <code>main</code> runs one GitHub Actions workflow that builds both sites and deploys them to GitHub Pages. Pull requests run the same builds as a check. On GitHub Enterprise Cloud the Pages site can be private to people with access to the repo.</p>
+  <p><a href="https://github.com/EmergentSoftware/emergent-wiki-docs-demo">Source on GitHub</a></p>
+</div></main>
+<footer><div class="wrap">Emergent Software · docs-as-code demo</div></footer>
+</body>
+</html>

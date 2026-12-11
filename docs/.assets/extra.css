@@ -1,0 +1,14 @@
+/* Emergent palette: navy #000C1A, red #ED352F, blue #0072DA */
+:root {
+  --md-primary-fg-color: #000C1A;
+  --md-primary-fg-color--light: #1a2a3d;
+  --md-primary-fg-color--dark: #000814;
+  --md-accent-fg-color: #ED352F;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #000C1A;
+  --md-accent-fg-color: #ff6b66;
+  --md-typeset-a-color: #5aa9f0;
+}
+/* Keep the diagram readable on the dark theme */
+[data-md-color-scheme="slate"] img[src$="architecture.svg"] { background: #fff; border-radius: 8px; padding: 8px; }

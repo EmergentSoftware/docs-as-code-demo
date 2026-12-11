@@ -1,0 +1,24 @@
+/* Emergent palette: navy #000C1A, red #ED352F, blue #0072DA */
+:root {
+  --ifm-color-primary: #0072da;
+  --ifm-color-primary-dark: #0067c4;
+  --ifm-color-primary-darker: #0061b9;
+  --ifm-color-primary-darkest: #005099;
+  --ifm-color-primary-light: #007df0;
+  --ifm-color-primary-lighter: #0083fb;
+  --ifm-color-primary-lightest: #1a93ff;
+  --ifm-navbar-background-color: #000c1a;
+  --ifm-navbar-link-color: #ffffff;
+}
+.navbar__title, .navbar .navbar__toggle { color: #ffffff; }
+[data-theme='dark'] {
+  --ifm-color-primary: #5aa9f0;
+  --ifm-color-primary-dark: #3d9aed;
+  --ifm-color-primary-darker: #2e92ec;
+  --ifm-color-primary-darkest: #137bd8;
+  --ifm-color-primary-light: #77b8f3;
+  --ifm-color-primary-lighter: #86c0f4;
+  --ifm-color-primary-lightest: #b0d6f8;
+}
+/* Keep the architecture diagram readable on the dark theme */
+[data-theme='dark'] img[src*='architecture'] { background: #fff; border-radius: 8px; padding: 8px; }
