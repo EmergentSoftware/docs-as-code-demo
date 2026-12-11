@@ -8,7 +8,7 @@ One page that uses the features people ask about when choosing a docs tool. It's
 
 Every tool has its own callout syntax, and none of them work in an Azure DevOps wiki. Each block below shows up as a styled box only where its syntax is supported, and as plain text everywhere else.
 
-GitHub-style alert (GitHub, and Zensical with its `gh-admonitions` setting):
+GitHub-style alert (GitHub, including the GitHub Wiki, and Zensical with its `gh-admonitions` setting):
 
 > [!NOTE]
 > Nightly loads finish by 03:00 UTC. Check the run before you rerun anything.
@@ -30,7 +30,7 @@ The safe common choice is a plain quote with a bold label, which looks the same 
 
 ## Collapsible sections
 
-An HTML `details` block works on GitHub and both sites. Azure DevOps wikis allow it too, but that isn't tested in this demo:
+An HTML `details` block works on GitHub, in the GitHub Wiki and on both sites. Azure DevOps wikis allow it too, but that isn't tested in this demo:
 
 <details>
 <summary>Show the full rerun checklist</summary>
@@ -68,9 +68,9 @@ $$
 - [x] Publish the docs site
 - [ ] Retire the old pipelines
 
-Footnotes keep the main text short.[^note]
+Footnotes keep the main text short.[^note] They render on both sites and in the repo view, but the GitHub Wiki shows them as plain text.
 
-[^note]: Check footnotes in the Azure DevOps mirror before relying on them; they aren't tested there in this demo.
+[^note]: Check footnotes in the Azure DevOps mirror too before relying on them; that isn't tested in this demo.
 
 ## Tabs
 
