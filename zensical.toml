@@ -22,9 +22,17 @@ nav = [
   { "Architecture" = [{ "Architecture" = "Architecture.md" }, { "Overview" = "Architecture/Overview.md" }, { "Medallion Layers" = [{ "Medallion Layers" = "Architecture/Medallion-Layers.md" }, { "Bronze" = "Architecture/Medallion-Layers/Bronze.md" }, { "Silver" = "Architecture/Medallion-Layers/Silver.md" }, { "Gold" = [{ "Gold" = "Architecture/Medallion-Layers/Gold.md" }, { "Overview" = "Architecture/Medallion-Layers/Gold/Overview.md" }, { "Semantic Models" = [{ "Semantic Models" = "Architecture/Medallion-Layers/Gold/Semantic-Models.md" }, { "Customer Lifetime Value" = "Architecture/Medallion-Layers/Gold/Semantic-Models/Customer-Lifetime-Value.md" }] }] }] }, { "Security" = "Architecture/Security.md" }] },
   { "Data Pipelines" = [{ "Data Pipelines" = "Data-Pipelines.md" }, { "Overview" = "Data-Pipelines/Overview.md" }, { "Ingestion" = "Data-Pipelines/Ingestion.md" }, { "Deployments" = "Data-Pipelines/Deployments.md" }] },
   { "Operations" = [{ "Operations" = "Operations.md" }, { "Overview" = "Operations/Overview.md" }, { "Runbooks" = [{ "Runbooks" = "Operations/Runbooks.md" }, { "Failed Nightly Load" = "Operations/Runbooks/Failed-Nightly-Load.md" }, { "Rotate Credentials" = "Operations/Runbooks/Rotate-Credentials.md" }] }] },
+  { "Feature Tour" = "Feature-Tour.md" },
   { "How This Site Works" = "How-This-Site-Works.md" },
 ]
 # END nav
+
+# Render GitHub-style alerts (> [!NOTE]) and show "last updated" dates from git history.
+[project.plugins.gh-admonitions]
+[project.plugins.git-revision-date-localized]
+type = "date"
+fallback_to_build_date = true
+strict = false  # a new, uncommitted page falls back to the build date instead of failing --strict
 
 [project.theme]
 language = "en"
@@ -55,8 +63,15 @@ toggle.icon = "lucide/sun"
 toggle.name = "Switch to light mode"
 
 [project.markdown_extensions]
+abbr = {}
+admonition = {}
 attr_list = {}
+footnotes = {}
+md_in_html = {}
 tables = {}
+pymdownx.details = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
 toc.permalink = true
 pymdownx.highlight = {}
 pymdownx.arithmatex.generic = true
