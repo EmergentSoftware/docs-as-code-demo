@@ -88,7 +88,10 @@ def publish_dot_folders():
     if not renamed:
         return
     names = "|".join(re.escape(old) for old in renamed)
-    attribute = re.compile(r"""((?:href|src)=["'](?:[^"']*/)?)(""" + names + r""")/""")
+    # Relative URLs only: an absolute link to another site keeps its own .assets path.
+    attribute = re.compile(
+        r"""((?:href|src)=["'](?![a-z][a-z0-9+.-]*:|//)(?:[^"']*/)?)(""" + names + r""")/""", re.I
+    )
     for folder, _, files in os.walk(SITE):
         for name in files:
             if name.endswith(".html"):

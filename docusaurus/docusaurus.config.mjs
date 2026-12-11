@@ -8,8 +8,10 @@ const repo = 'https://github.com/EmergentSoftware/emergent-wiki-docs-demo';
 // Matched by its last two path parts so it doesn't depend on the working directory.
 // (Docusaurus loads this file in a way that doesn't allow import.meta.)
 const isHomePage = (filePath) => {
-  const folder = path.basename(path.dirname(path.resolve(filePath)));
-  return path.basename(filePath) === 'Home.md' && (folder === 'docs' || folder.startsWith('version-'));
+  const folder = path.dirname(path.resolve(filePath));
+  const name = path.basename(folder);
+  const isVersionRoot = name.startsWith('version-') && path.basename(path.dirname(folder)) === 'versioned_docs';
+  return path.basename(filePath) === 'Home.md' && (name === 'docs' || isVersionRoot);
 };
 
 // Same rule as sidebars.js: dashes become spaces, %2D is a literal dash; a stray % stays as-is.
