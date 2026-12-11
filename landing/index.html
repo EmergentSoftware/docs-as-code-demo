@@ -32,31 +32,46 @@
 </head>
 <body>
 <header><div class="wrap">
-  <h1>One wiki, two site generators</h1>
-  <p>The same Azure DevOps-style <code>docs/</code> folder (fictional Contoso content), published with Zensical and with Docusaurus. Open both and compare.</p>
+  <h1>One wiki, four ways to read it</h1>
+  <p>The same Azure DevOps-style <code>docs/</code> folder (fictional Contoso content), published with Zensical, with Docusaurus, as a GitHub Wiki, and as plain Markdown in the repo. Open them side by side and compare.</p>
 </div></header>
 <main><div class="wrap">
   <div class="cards">
     <a class="card" href="zensical/"><h2>Zensical →</h2><p>Successor to Material for MkDocs, from the same team. Python.</p></a>
-    <a class="card" href="docusaurus/"><h2>Docusaurus →</h2><p>Meta's React-based docs framework. Node.</p></a>
+    <a class="card" href="docusaurus/"><h2>Docusaurus →</h2><p>Meta's React-based docs framework. Node. Has a frozen version 1.0 to show versioning.</p></a>
+    <a class="card" href="https://github.com/EmergentSoftware/emergent-wiki-docs-demo/wiki"><h2>GitHub Wiki →</h2><p>Generated from the same files on every merge: flattened, with a built sidebar.</p></a>
+    <a class="card" href="https://github.com/EmergentSoftware/emergent-wiki-docs-demo/tree/main/docs"><h2>Repo view →</h2><p>No tool at all: GitHub renders the Markdown in the repo.</p></a>
   </div>
+
+  <h3>Start with the feature tour</h3>
+  <p>One page with callouts, collapsible sections, diagrams, math, task lists, footnotes, tabs and work item links. Each view renders what it supports and shows the rest as plain text:
+    <a href="zensical/Feature-Tour/">Zensical</a> ·
+    <a href="docusaurus/Feature-Tour/">Docusaurus</a> ·
+    <a href="https://github.com/EmergentSoftware/emergent-wiki-docs-demo/wiki/Feature-Tour">GitHub Wiki</a> ·
+    <a href="https://github.com/EmergentSoftware/emergent-wiki-docs-demo/blob/main/docs/Feature-Tour.md">Repo view</a></p>
 
   <h3>How they compare on this wiki</h3>
   <div class="table"><table>
-    <thead><tr><th></th><th>Zensical</th><th>Docusaurus</th></tr></thead>
+    <thead><tr><th></th><th>Zensical</th><th>Docusaurus</th><th>GitHub Wiki</th></tr></thead>
     <tbody>
-      <tr><td>Maturity</td><td>Pre-1.0 (0.1.x). Replaces Material for MkDocs, which reaches end of life May 5, 2027</td><td>Version 3, mature, large community</td></tr>
-      <tr><td>Azure DevOps <code>.order</code> files</td><td>Not read natively. A small script writes the nav into <code>zensical.toml</code> before each build</td><td>Read at build time by <code>sidebars.js</code>. Nothing generated</td></tr>
-      <tr><td>Wiki pages as-is</td><td>Yes</td><td>Yes, with Markdown (not MDX) parsing and titles taken from file names in config</td></tr>
-      <tr><td>Mermaid and math</td><td>Built in (math through MathJax)</td><td>Theme package and KaTeX plugins</td></tr>
-      <tr><td>Broken links</td><td><code>--strict</code> build</td><td>Build fails on broken links</td></tr>
-      <tr><td>Build</td><td>About a second. One pip package</td><td>About a minute. A Node project with its own dependencies</td></tr>
-      <tr><td>Versioned docs</td><td>Not built in</td><td>Built in</td></tr>
+      <tr><td>Maturity</td><td>Pre-1.0 (0.1.x). Replaces Material for MkDocs, which reaches end of life May 5, 2027</td><td>Version 3, mature, large community</td><td>Built into GitHub</td></tr>
+      <tr><td>Folder hierarchy</td><td>Kept, in the nav and the URLs</td><td>Kept, in the nav and the URLs</td><td>Flat. A breadcrumb line on each page stands in for the folders</td></tr>
+      <tr><td>Azure DevOps <code>.order</code> files</td><td>A small script writes the nav before each build</td><td>Read at build time by <code>sidebars.js</code></td><td>A script builds <code>_Sidebar.md</code> on each sync</td></tr>
+      <tr><td>Duplicate page names (<code>Overview.md</code>)</td><td>Fine</td><td>Fine</td><td>Renamed to stay unique (4 of 22 pages here)</td></tr>
+      <tr><td>Callouts</td><td>Its own syntax and GitHub's <code>&gt; [!NOTE]</code></td><td>Its own syntax only</td><td>GitHub's <code>&gt; [!NOTE]</code></td></tr>
+      <tr><td>Tabs</td><td>Yes</td><td>Needs MDX components</td><td>No</td></tr>
+      <tr><td>Mermaid and math</td><td>Yes</td><td>Yes (theme package and KaTeX)</td><td>Yes</td></tr>
+      <tr><td>Search</td><td>Built in, instant</td><td>Not in this demo (needs a plugin or Algolia)</td><td>GitHub wiki search</td></tr>
+      <tr><td>Last updated date</td><td>Yes, from git</td><td>Yes, with the author, from git</td><td>Page history in the wiki</td></tr>
+      <tr><td>Versioned docs</td><td>Not built in</td><td>Built in (see version 1.0)</td><td>No</td></tr>
+      <tr><td>Broken links fail the PR</td><td>Yes (<code>--strict</code>)</td><td>Yes</td><td>Yes, through the sync script's check</td></tr>
+      <tr><td>Build</td><td>About a second, one pip package</td><td>About a minute, a Node project</td><td>Seconds, a Python script</td></tr>
+      <tr><td>Private on GitHub Enterprise Cloud</td><td>Yes, private Pages</td><td>Yes, private Pages</td><td>Yes, follows repo access</td></tr>
     </tbody>
   </table></div>
 
   <h3>How it publishes</h3>
-  <p>Every merge to <code>main</code> runs one GitHub Actions workflow that builds both sites and deploys them to GitHub Pages. Pull requests run the same builds as a check. On GitHub Enterprise Cloud the Pages site can be private to people with access to the repo.</p>
+  <p>Every pull request builds both sites and checks the wiki conversion, so a broken link fails before it merges. Every merge to <code>main</code> deploys both sites to GitHub Pages and syncs the GitHub Wiki. Authors only ever edit <code>docs/</code>.</p>
   <p><a href="https://github.com/EmergentSoftware/emergent-wiki-docs-demo">Source on GitHub</a></p>
 </div></main>
 <footer><div class="wrap">Emergent Software · docs-as-code demo</div></footer>

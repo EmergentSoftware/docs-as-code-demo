@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history, for each page's "last updated" date
 
       # Zensical
       - uses: actions/setup-python@v5
@@ -32,8 +34,12 @@ jobs:
       - name: Build the Zensical nav from .order files
         run: python scripts/zensical_nav.py
       - run: zensical build --strict
-      - name: Point the Zensical site root at the wiki's Home page
-        run: python scripts/zensical_nav.py --home-redirect
+      - name: Add the Zensical root redirect and rename .assets for GitHub Pages
+        run: python scripts/zensical_nav.py --postbuild
+
+      # GitHub Wiki: same conversion the Wiki workflow runs, here only to catch broken links in PRs
+      - name: Check the GitHub Wiki conversion
+        run: python scripts/github_wiki.py --out "$RUNNER_TEMP/wiki-check" --repo "$GITHUB_REPOSITORY"
 
       # Docusaurus
       - uses: actions/setup-node@v4

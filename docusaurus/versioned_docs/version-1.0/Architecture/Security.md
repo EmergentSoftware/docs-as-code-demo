@@ -1,0 +1,3 @@
+- Pipelines sign in to Azure with workload identity federation (OIDC). No passwords or keys are stored in the repo or the CI system.
+- Each layer has its own workspace, and only the pipeline identity can write to Silver and Gold.
+- Personal data is masked in Silver for anyone outside the data engineering group.

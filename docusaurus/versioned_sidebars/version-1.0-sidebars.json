@@ -1,0 +1,144 @@
+{
+  "wiki": [
+    {
+      "type": "doc",
+      "id": "Home",
+      "label": "Home"
+    },
+    {
+      "type": "category",
+      "label": "Architecture",
+      "items": [
+        {
+          "type": "doc",
+          "id": "Architecture/Overview",
+          "label": "Overview"
+        },
+        {
+          "type": "category",
+          "label": "Medallion Layers",
+          "items": [
+            {
+              "type": "doc",
+              "id": "Architecture/Medallion-Layers/Bronze",
+              "label": "Bronze"
+            },
+            {
+              "type": "doc",
+              "id": "Architecture/Medallion-Layers/Silver",
+              "label": "Silver"
+            },
+            {
+              "type": "category",
+              "label": "Gold",
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "Architecture/Medallion-Layers/Gold/Overview",
+                  "label": "Overview"
+                },
+                {
+                  "type": "category",
+                  "label": "Semantic Models",
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "Architecture/Medallion-Layers/Gold/Semantic-Models/Customer-Lifetime-Value",
+                      "label": "Customer Lifetime Value"
+                    }
+                  ],
+                  "link": {
+                    "type": "doc",
+                    "id": "Architecture/Medallion-Layers/Gold/Semantic-Models"
+                  }
+                }
+              ],
+              "link": {
+                "type": "doc",
+                "id": "Architecture/Medallion-Layers/Gold"
+              }
+            }
+          ],
+          "link": {
+            "type": "doc",
+            "id": "Architecture/Medallion-Layers"
+          }
+        },
+        {
+          "type": "doc",
+          "id": "Architecture/Security",
+          "label": "Security"
+        }
+      ],
+      "link": {
+        "type": "doc",
+        "id": "Architecture"
+      }
+    },
+    {
+      "type": "category",
+      "label": "Data Pipelines",
+      "items": [
+        {
+          "type": "doc",
+          "id": "Data-Pipelines/Overview",
+          "label": "Overview"
+        },
+        {
+          "type": "doc",
+          "id": "Data-Pipelines/Ingestion",
+          "label": "Ingestion"
+        },
+        {
+          "type": "doc",
+          "id": "Data-Pipelines/Deployments",
+          "label": "Deployments"
+        }
+      ],
+      "link": {
+        "type": "doc",
+        "id": "Data-Pipelines"
+      }
+    },
+    {
+      "type": "category",
+      "label": "Operations",
+      "items": [
+        {
+          "type": "doc",
+          "id": "Operations/Overview",
+          "label": "Overview"
+        },
+        {
+          "type": "category",
+          "label": "Runbooks",
+          "items": [
+            {
+              "type": "doc",
+              "id": "Operations/Runbooks/Failed-Nightly-Load",
+              "label": "Failed Nightly Load"
+            },
+            {
+              "type": "doc",
+              "id": "Operations/Runbooks/Rotate-Credentials",
+              "label": "Rotate Credentials"
+            }
+          ],
+          "link": {
+            "type": "doc",
+            "id": "Operations/Runbooks"
+          }
+        }
+      ],
+      "link": {
+        "type": "doc",
+        "id": "Operations"
+      }
+    },
+    {
+      "type": "doc",
+      "id": "How-This-Site-Works",
+      "label": "How This Site Works"
+    }
+  ]
+}

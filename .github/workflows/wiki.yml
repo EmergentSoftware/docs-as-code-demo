@@ -1,0 +1,49 @@
+name: Wiki
+
+# Publishes docs/ to this repo's GitHub Wiki on every merge to main, using scripts/github_wiki.py
+# to flatten the folders, rename duplicate page names, rewrite links and build _Sidebar.md.
+# The wiki is a generated copy: edits made in the wiki UI are overwritten on the next sync.
+# GitHub only creates the wiki's git repo once someone saves a first page in the UI.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write  # also covers pushing to this repo's wiki
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: wiki
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the wiki pages from docs/
+        run: python scripts/github_wiki.py --out wiki --repo "$GITHUB_REPOSITORY" --branch main
+
+      - name: Commit and push to the wiki
+        working-directory: wiki
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki is already up to date."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Sync from ${GITHUB_SHA::7}" -m "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA"
+          git push
